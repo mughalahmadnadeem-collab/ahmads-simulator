@@ -1,0 +1,20 @@
+; Sample 2: 8-bit floating-point arithmetic (op-code 6), bitwise ops (7,8,9),
+; rotate right (A), and float/hex outputs (F).
+00: 214C    ; R1 = 4C (0.75)
+02: 224C    ; R2 = 4C (0.75)
+04: 6312    ; R3 = R1 +f R2 = 5C (1.5)
+06: F303    ; output 1.5
+
+08: 24C8    ; R4 = C8 (-0.5)
+0A: 6534    ; R5 = R3 +f R4 = 58 (1.0)
+0C: F503    ; output 1.0
+
+0E: 260F    ; R6 = 0F
+10: 27F0    ; R7 = F0
+12: 7867    ; R8 = 0F | F0 = FF
+14: 8968    ; R9 = 0F & FF = 0F
+16: 9A89    ; RA = FF ^ 0F = F0
+18: AA04    ; RA = ROR(F0, 4) = 0F
+1A: FA00    ; output 0F
+1C: C000    ; HALT
+

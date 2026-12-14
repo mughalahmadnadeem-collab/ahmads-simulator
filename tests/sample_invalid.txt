@@ -1,0 +1,8 @@
+; Sample 3: Program containing multiple invalid lines for loader testing
+00: 2005    ; valid line
+bad line without colon
+100: 2001   ; address out of range
+02: 123     ; invalid value length
+FF: C000    ; 2-byte instruction overflows memory bound FF
+04: C000    ; valid line
+
